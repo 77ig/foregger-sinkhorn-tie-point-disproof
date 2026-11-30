@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of the Foregger-Sinkhorn Tie-Point Conjecture in Dimension Eight"
+  description: >-
+    Self-contained pure-Init Lean 4.35.0 kernel proof of Theorem 1 of Yair Lavi (arXiv:2608.13025, August 2026), disproving the 1986 Foregger-Sinkhorn tie-point conjecture (Minc Conjecture 41, 1987). Over every Dedekind-complete linearly ordered field R (the categorical axiomatization of the real numbers), we construct an 8x8 nearly decomposable support D_8 and a doubly stochastic matrix A_beta with exact support D_8 (where beta in (59/100, 3/5) is the unique real root of 7x^3 - 13x^2 + 12x - 4 = 0) that uniquely minimizes the permanent on the closed face Omega_8(Z(D_8)), satisfies per A_beta(1|5) > per A_beta at the prescribed zero (1, 5), yet (1, 5) fails to be a tie point because (D_8 U {(1,5)}) \ {(4,5)} remains fully indecomposable.
+  authors:
+    - name: "77ig"
+      github: "77ig"
+  license: "MIT"
+  responsible_maintainers:
+    - name: "77ig"
+      github: "77ig"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "15A15"
+    - "15B51"
+    - "05B20"
+
+sources:
+  - title: "A counterexample to the Foregger-Sinkhorn tie-point conjecture"
+    authors:
+      - name: "Yair Lavi"
+    id: "arXiv:2608.13025"
+    type: "paper"
+    relationship: "formalizes"
+
+status:
+  scope: >-
+    Complete self-contained formalization of Dedekind-complete linearly ordered fields, exact matrix permanents via Laplace expansion, doubly stochastic faces, nearly decomposable supports and tie points, exact integer polynomial reflection (1D and 2D Bernstein/SOS certificates), Dedekind-complete intermediate value theorem for 7x^3 - 13x^2 + 12x - 4 = 0, multiaffine corner minimization and uniqueness on Omega_8(Z_8), and the cofactor inequality per A_beta(0|4) > per A_beta using only Init.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      notes: "Automated formalization and proof search under human maintainer supervision, mechanically verified across Lean 4.35.0 and independent kernel checkers."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "77ig"
+  notes: "Compiled cleanly under Lean 4.35.0 (Init only) and verified via Lake.Check.Compare and all six bundled paranoid kernels (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
